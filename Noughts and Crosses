@@ -1,0 +1,158 @@
+print("Welcome to noughts and crosses!! The first player starts at crosses, while the second starts as noughts, have fun!")
+n = "noughts"
+c = "cross"
+cross = "X "
+nought = "O "
+phold = "- "
+tx = "X "
+to = "O "
+ 
+r1 = [phold, phold, phold]
+r2 = [phold, phold, phold]
+r3 = [phold, phold, phold]
+ 
+cross, nought = nought, cross
+won = False
+ 
+def tot():
+    print(*r1)
+    print(*r2)
+    print(*r3)
+    print()
+ 
+def game():
+    global won
+ 
+    if r1[0] == tx and r1[1] == tx and r1[2] == tx:
+        print("Cross has won!")
+        won = True
+        tot()
+    elif r2[0] == tx and r2[1] == tx and r2[2] == tx:
+        print("Cross has won!")
+        won = True
+        tot()
+    elif r3[0] == tx and r3[1] == tx and r3[2] == tx:
+        print("Cross has won!")
+        won = True
+        tot()
+ 
+    if r1[0] == tx and r2[0] == tx and r3[0] == tx:
+        print("Cross has won!")
+        won = True
+        tot()
+    elif r1[1] == tx and r2[1] == tx and r3[1] == tx:
+        print("Cross has won!")
+        won = True
+        tot()
+    elif r1[2] == tx and r2[2] == tx and r3[2] == tx:
+        print("Cross has won!")
+        won = True
+        tot()
+ 
+    if r1[0] == tx and r2[1] == tx and r3[2] == tx:
+        print("Cross has won!")
+        won = True
+        tot()
+    elif r1[2] == tx and r2[1] == tx and r3[0] == tx:
+        print("Cross has won!")
+        won = True
+        tot()
+ 
+    elif r1[0] == to and r1[1] == to and r1[2] == to:
+        print("Noughts has won!")
+        won = True
+        tot()
+    elif r2[0] == to and r2[1] == to and r2[2] == to:
+        print("Noughts has won!")
+        won = True
+        tot()
+    elif r3[0] == to and r3[1] == to and r3[2] == to:
+        print("Noughts has won!")
+        won = True
+        tot()
+ 
+    if r1[0] == to and r2[0] == to and r3[0] == to:
+        print("Noughts has won!")
+        won = True
+        tot()
+    elif r1[1] == to and r2[1] == to and r3[1] == to:
+        print("Noughts has won!")
+        won = True
+        tot()
+    elif r1[2] == to and r2[2] == to and r3[2] == to:
+        print("Noughts has won!")
+        won = True
+        tot()
+ 
+    if r1[0] == to and r2[1] == to and r3[2] == to:
+        print("Noughts has won!")
+        won = True
+        tot()
+    elif r1[2] == to and r2[1] == to and r3[0] == to:
+        print("Noughts has won!")
+        won = True
+        tot()
+ 
+def decide(row, col):
+    global nought, cross, won , n,c
+    spot = False
+ 
+    if row == "cancel" or col == "cancel":
+        print("Ok, try again.")
+        cross, nought = nought, cross
+        c,n = n,c
+ 
+    if col == "left":
+        col = 0
+    elif col == "middle":
+        col = 1
+    else:
+        col = 2
+ 
+    if row == "3":
+        if r3[col] != phold:
+            print("This spot has been taken!")
+            spot = True
+        else:
+            r3[col] = cross
+    elif row == "2":
+        if r2[col] != phold:
+            print("This spot has been taken!")
+            spot = True
+        else:
+            r2[col] = cross
+    else:
+        if r1[col] != phold:
+            print("This spot has been taken!")
+            spot = True
+        else:
+            r1[col] = cross
+ 
+    if spot:
+        cross, nought = nought, cross
+        c,n = n,c
+ 
+while won == False:
+    print("If you wish to cancel your play, type 'cancel' when asked where to position your X or O.")
+    cross, nought = nought, cross
+    n,c = c,n
+    tot()
+ 
+    row = input("Do you want to go to row 1,2 or 3?")
+    while row == "cancel":
+        print("Ok, try again")
+        row = input("Do you want to go to row 1,2 or 3?")
+ 
+    col = input("Do you want to go left, right or middle?")
+    while col == "cancel":
+        print("Ok, try again.")
+        row = input("Do you want to go to row 1,2 or 3?")
+        col = input("Do you want to go left, right or middle?")
+ 
+    if col == "END IT ALL" or row == "END IT ALL":
+        won = True
+        print(f"Guess the person playing {c} was about to lose...")
+        break
+ 
+    decide(row, col)
+    game()
